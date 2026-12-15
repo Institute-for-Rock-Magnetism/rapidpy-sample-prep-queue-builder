@@ -1142,4 +1142,8 @@ def main() -> int:
     window = MainWindow()
     set_app_icon(window, _ICON_NAME, _ASSETS_DIR)
     window.show()
+    from rapidpy_common.updates import start_module_updates
+    from . import __version__
+
+    start_module_updates(window, "sample_prep_queue_builder", "RapidPy Sample Prep Queue Builder", __version__)
     return app.exec()
