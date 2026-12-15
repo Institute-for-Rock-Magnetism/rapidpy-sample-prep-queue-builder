@@ -7,8 +7,8 @@ from pathlib import Path
 
 from PySide6 import QtCore, QtGui, QtWidgets
 
-from rapid_main.io.cit_sam import CitSamEntry, CitSamHeader, read_cit_sam, write_cit_sam
-from rapid_main.queue_compiler import QueueOptions, QueueSample, compile_queue
+from rapidpy_common.io.cit_sam import CitSamEntry, CitSamHeader, read_cit_sam, write_cit_sam
+from rapidpy_common.queue_compiler import QueueOptions, QueueSample, compile_queue
 from rapidpy_common.glass import (
     GLASS,
     apply_glass_shadow,
