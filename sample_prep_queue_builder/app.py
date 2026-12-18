@@ -9,6 +9,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 
 from rapidpy_common.io.cit_sam import CitSamEntry, CitSamHeader, read_cit_sam, write_cit_sam
 from rapidpy_common.queue_compiler import QueueOptions, QueueSample, compile_queue
+from rapidpy_common.widgets import PathEdit
 from rapidpy_common.glass import (
     GLASS,
     apply_glass_shadow,
@@ -388,7 +389,6 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setObjectName("samplePrepQueueBuilderWindow")
         self.setWindowTitle("Sample Prep and Queue Builder")
         self.setAccessibleName("Sample Prep and Queue Builder")
-        self.setMinimumSize(960, 620)
         self.resize(*self._DEFAULT_WINDOW_SIZE)
 
         workspace = QtWidgets.QWidget(self)
@@ -466,6 +466,9 @@ class MainWindow(QtWidgets.QMainWindow):
         if hint_text:
             hint_lbl = QtWidgets.QLabel(hint_text)
             hint_lbl.setObjectName("hint")
+            hint_lbl.setWordWrap(True)
+            hint_lbl.setMinimumWidth(140)
+            hint_lbl.setMinimumHeight(hint_lbl.heightForWidth(hint_lbl.minimumWidth()))
             hint_lbl.setAlignment(QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter)
             row.addWidget(hint_lbl, stretch=1)
         else:
@@ -570,7 +573,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
         sam_lbl = QtWidgets.QLabel("SAM file")
         sam_lbl.setObjectName("fieldLabel")
-        self.sam_path = QtWidgets.QLineEdit()
+        self.sam_path = PathEdit()
         self.sam_path.setPlaceholderText("Select a CIT-format .sam file")
         self.sam_path.setAccessibleName("CIT SAM file path")
         self.sam_path.setToolTip("Path to the source CIT-format .sam locality file.")
@@ -596,7 +599,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
         out_lbl = QtWidgets.QLabel("Output folder")
         out_lbl.setObjectName("fieldLabel")
-        self.output_dir = QtWidgets.QLineEdit(str(Path.cwd() / "sample_prep_output"))
+        self.output_dir = PathEdit(str(Path.cwd() / "sample_prep_output"))
         self.output_dir.setAccessibleName("Output folder path")
         self.output_dir.setToolTip("Destination directory for compiled_queue.json and updated_locality.sam.")
         out_lbl.setBuddy(self.output_dir)
